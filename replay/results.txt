@@ -18,9 +18,19 @@ public_eval: 38 runs, 7 paths converted
   Unrecognized splits: 0
   Changed scores: 0
   Largest absolute score change: 0.000000
+  Preserved all splits, counts and scores for prefix 'C:'
+  Preserved all splits, counts and scores for prefix 'C:\\data\\'
+  Preserved all splits, counts and scores for prefix '\\\\server\\share\\'
+  Preserved all splits, counts and scores for prefix '//data/'
+  Preserved all splits, counts and scores for prefix '//'
 hard: 41 runs, 7 paths converted
   Items per run before (count: runs): {116: 41}
   Items per run after  (count: runs): {116: 41}
   Unrecognized splits: 0
   Changed scores: 0
   Largest absolute score change: 0.000000
+  Preserved all splits, counts and scores for prefix 'C:'
+  Preserved all splits, counts and scores for prefix 'C:\\data\\'
+  Preserved all splits, counts and scores for prefix '\\\\server\\share\\'
+  Preserved all splits, counts and scores for prefix '//data/'
+  Preserved all splits, counts and scores for prefix '//'

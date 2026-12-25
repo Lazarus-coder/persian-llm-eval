@@ -13,7 +13,7 @@ SOURCES = {
 }
 RUNNERS = {
     "dfcdc194df7aaa2433ff470f9eeda18e99c65d569592d01c25204697ce105f46": "original",
-    "8b2153b7cd85a4255cd5f053b0aa585e61ec4fd5cc82ffaa39bdf643cdb0915b": "patched",
+    "5fcf8c1ce162a45b55f6de8b78236462f93e853a6b326beba0f047c6ac876d5f": "patched",
 }
 DATA_SHA = "87e010b270bbe339096e96dfd1edac1f95c13731d27f64ff49abb88b91ca4752"
 
@@ -86,6 +86,18 @@ def main():
         print(f"  Largest absolute score change: {max(shifts):.6f}")
         if version == "patched" and (mixed != control or lost_split):
             raise ValueError("Mixed paths must leave the published scores and splits unchanged")
+
+        if version == "patched":
+            for prefix in ("C:", "C:\\data\\", "\\\\server\\share\\", "//data/", "//"):
+                for row in older:
+                    (current,) = row["run_config"]["data"]
+                    filename = current.rsplit("/", 1)[-1].rsplit("\\", 1)[-1].removeprefix("C:")
+                    row["run_config"]["data"] = [prefix + filename]
+                if scores(comparable_results(rows)) != control or any(
+                    result_split(r) != split for r in rows
+                ):
+                    raise ValueError(f"Results changed for path prefix {prefix!r}")
+                print(f"  Preserved all splits, counts and scores for prefix {prefix!r}")
 
 
 if __name__ == "__main__":

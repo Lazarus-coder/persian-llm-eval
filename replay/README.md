@@ -13,7 +13,7 @@ On Linux or macOS, taking a local basename of `data\persian_eval_v1.hard.jsonl` 
 | public_eval | 128 | 7 runs at 128, 31 at 149 | 15 of 38 |
 | hard | 116 | 7 runs at 116, 34 at 145 | 19 of 41 |
 
-The patch recognizes both separators. With the same perturbation every run retains its split, count and score.
+The [revised patch](https://github.com/heyparsadev/persian-llm-eval/commit/747660011f98f01bfbc34a987ae30db20e0f214d) recognizes both separators. Every run retains its split, count and score. Five additional checks change those same 14 paths to drive-relative, drive-absolute, UNC and two double-slash POSIX forms. A Windows-only parser can mistake `//data/file.jsonl` for a share root and return an empty basename. The fallback checks for a POSIX filename in that case.
 
 ## Verify offline
 
